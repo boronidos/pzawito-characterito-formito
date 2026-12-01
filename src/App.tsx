@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import './App.css'
 
-function App() {
-
   interface FormDataProps {
     name: string,
     age: string,
@@ -12,6 +10,8 @@ function App() {
     profession: string,
     ancient: boolean
   }
+
+function App() {
 
   const [formData, setFormData] = useState<FormDataProps>({    
     name: "",
@@ -123,12 +123,15 @@ function App() {
     </div>
 
     <div className='column'>
-      {validForm && ( <CharacterCard props={validFormData}></CharacterCard>)}
+      {validForm && validFormData && (
+        <CharacterCard {...validFormData} />
+      )}
     </div>
     </>
   )
+}
 
-  function CharacterCard( props : FormDataProps) {
+function CharacterCard( props : FormDataProps) {
     return (
       <>
       <p>{props.name}</p>
@@ -141,6 +144,5 @@ function App() {
       </>
     )
   }
-}
 
 export default App
