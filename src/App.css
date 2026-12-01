@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --primary: rgb(29, 12, 75);
+  --dark: rgb(18, 6, 46);
+  --light: rgb(33, 58, 138);
+}
+
+body {
+  background-color: var(--primary);
+  color: white;
+
+  font-family: "Tiny5 Duo", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "BLED" 0,
+    "JITT" 0,
+    "ROND" 0;
+  
+  padding: 0px;
+  margin: 0px;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+
+  flex-direction: row;
+  gap: 10px;
+
+  height: 100vh;
+  margin: 0px;
+
+  text-align: center;
+}
+
+.error {
+  color:brown;
+  font-size: 0.9rem;
+}
+
+input[type=text], [type=number] {
+  
+  background-color: var(--primary);
+  border: none;
+
+  width: 20vw;
+  height: 4vh;
+
+  font-family: "Tiny5 Duo", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "BLED" 0,
+    "JITT" 0,
+    "ROND" 0;
+
+  color: white;
+}
+
+textarea {
+  background-color: var(--primary);
+  border: none;
+
+  width: 20vw;
+  height: 20vh;
+
+  font-family: "Tiny5 Duo", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "BLED" 0,
+    "JITT" 0,
+    "ROND" 0;
+
+  color: white;
+}
+
+button {
+  margin-top: 20px;
+
+  background-color: var(--light);
+  border: none;
+
+  padding: 10px;
+  width: 100px;
+
+  font-family: "Tiny5 Duo", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "BLED" 0,
+    "JITT" 0,
+    "ROND" 0;
+
+    color: white;
+}
+
+.sector {
+  background-color: var(--dark);
+  width: 200px;
+  padding: 20px 10px 20px 10px;
+
+  margin-bottom: 30px;
+}
+
+.column {
+  margin-top: 100px;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 30vw;
+
+  background-color: var(--dark);
+}
+
+form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-direction: column;
+}
+
+form label {
+  align-self:flex-start;
+  margin-top: 3vh;
+  margin-left: 5vw;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+select {
+  background-color: var(--primary);
+  border: none;
+
+  width: 20vw;
+  height: 4vh;
+
+  color: white;
+
+  font-family: "Tiny5 Duo", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "BLED" 0,
+    "JITT" 0,
+    "ROND" 0;
+}
+
+.pixel-font {
+  font-family: "Tiny5 Duo", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "BLED" 0,
+    "JITT" 0,
+    "ROND" 0;
+}
