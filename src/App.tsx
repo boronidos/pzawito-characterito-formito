@@ -36,11 +36,16 @@ function App() {
   function handleSubmit(e : React.MouseEvent) {
     if (validateForm()) {
       setValidFormData(formData);
+      console.log("VALID");
     }
   }
 
   function handleChange(e : React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
-    const { name, value } = e.target;
+    const name = e.target.name;
+
+    const value = e.target.type === 'checkbox' 
+    ? (e.target as HTMLInputElement).checked 
+    : e.target.value;
 
     setFormData(
       prev => ({
@@ -88,17 +93,17 @@ function App() {
     <>
     <div className='column'>
       <form>
-      <label>name:</label> <input type="text" id="name" value={formData.name} onChange={(e) => handleChange(e)}></input>
+      <label>name:</label> <input name="name" type="text" id="name" value={formData.name} onChange={(e) => handleChange(e)}></input>
       <p className='error'>{errors.nameError}</p>
 
-      <label>age:</label> <input type="number" id="age" value={formData.age} onChange={(e) => handleChange(e)}></input>
+      <label>age:</label> <input name="age" type="number" id="age" value={formData.age} onChange={(e) => handleChange(e)}></input>
       <p className='error'>{errors.ageError}</p>
 
-      <label>description:</label> <textarea id="description" value={formData.description} onChange={(e) => handleChange(e)}></textarea>
+      <label>description:</label> <textarea name="description" id="description" value={formData.description} onChange={(e) => handleChange(e)}></textarea>
       <p className='error'>{errors.descriptionError}</p>
 
         <label>region of origin:</label>
-        <select id="region" value={formData.region} onChange={(e) => handleChange(e)}>
+        <select name="region" id="region" value={formData.region} onChange={(e) => handleChange(e)}>
           <option id="keltania">Keltania</option>
           <option id="felgrad">Felgrad</option>
           <option id="gettar">Gettar</option>
@@ -106,19 +111,19 @@ function App() {
           <option id="zerahia">Zerahia</option>
         </select>
 
-        <label>can use sav:<input type='checkbox' id="savEnabled" checked={formData.savEnabled} onChange={(e) => handleChange(e)}></input></label>
+        <label>can use sav:<input name="savEnabled" type='checkbox' id="savEnabled" checked={formData.savEnabled} onChange={(e) => handleChange(e)}></input></label>
 
         <label>profession:</label>
-        <select  id="profession" value={formData.profession} onChange={(e) => handleChange(e)}>
+        <select name="profession" id="profession" value={formData.profession} onChange={(e) => handleChange(e)}>
           <option value="mage">Ancient Mage</option>
           <option value="warrior">Warrior</option>
           <option value="healer">Healer</option>
           <option value="trader">Trader</option>
         </select>
 
-        <label>ancient blood:<input type='checkbox' id="elderBlood" checked={formData.ancient} onChange={(e) => handleChange(e)}></input></label>
+        <label>ancient blood:<input name="elderBlood" type='checkbox' id="elderBlood" checked={formData.ancient} onChange={(e) => handleChange(e)}></input></label>
 
-        <button type="button" onClick={(e) => handleSubmit(e)}>create</button>
+        <button name="submit" type="button" onClick={(e) => handleSubmit(e)}>create</button>
       </form>
     </div>
 
