@@ -38,6 +38,9 @@ function App() {
       setValidFormData(formData);
       console.log("VALID");
     }
+    else {
+      console.log("!VALID");
+    }
   }
 
   function handleChange(e : React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
@@ -86,7 +89,7 @@ function App() {
 
     setValidForm(!hasErrors);
 
-    return hasErrors;
+    return !hasErrors;
   }
 
   return (
@@ -121,7 +124,7 @@ function App() {
           <option value="trader">Trader</option>
         </select>
 
-        <label>ancient blood:<input name="elderBlood" type='checkbox' id="elderBlood" checked={formData.ancient} onChange={(e) => handleChange(e)}></input></label>
+        <label>ancient blood:<input name="ancient" type='checkbox' id="ancient" checked={formData.ancient} onChange={(e) => handleChange(e)}></input></label>
 
         <button name="submit" type="button" onClick={(e) => handleSubmit(e)}>create</button>
       </form>
